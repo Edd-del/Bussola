@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruota dei Punti Cardinali</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #1a1a2e;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .wheel-container {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Indicatore in alto */
+    .pointer {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 25px solid #e74c3c;
+      z-index: 10;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    }
+
+    /* SVG Ruota */
+    #wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+      transition: transform 4s cubic-bezier(0.15, 0.9, 0.2, 1);
+    }
+
+    /* Pulsante al centro */
+    .center-btn {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: #e74c3c;
+      border: 4px solid #ffffff;
+      border-radius: 50%;
+      color: white;
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      z-index: 5;
+      user-select: none;
+      transition: transform 0.1s, background-color 0.2s;
+    }
+
+    .center-btn:hover {
+      background-color: #c0392b;
+      transform: scale(1.05);
+    }
+
+    .center-btn:active {
+      transform: scale(0.95);
+    }
+
+    .center-btn:disabled {
+      background-color: #7f8c8d;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Risultato */
+    #result {
+      margin-top: 30px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      height: 40px;
+      color: #f1c40f;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Rosa dei Venti</h1>
+
+  <div class="wheel-container">
+    <div class="pointer"></div>
+    
+    <svg id="wheel" viewBox="0 0 200 200">
+      <!-- Fetta NORD (Rosso) -->
+      <path d="M 100 100 L 100 0 A 100 100 0 0 1 200 100 Z" fill="#e74c3c"/>
+      <text x="140" y="60" fill="white" font-size="22" font-weight="bold" text-anchor="middle" transform="rotate(45, 140, 60)">EST</text>
+
+      <!-- Fetta EST (Verde) -->
+      <path d="M 100 100 L 200 100 A 100 100 0 0 1 100 200 Z" fill="#2ecc71"/>
+      <text x="140" y="140" fill="white" font-size="22" font-weight="bold" text-anchor="middle" transform="rotate(135, 140, 140)">SUD</text>
+
+      <!-- Fetta SUD (Giallo) -->
+      <path d="M 100 100 L 100 200 A 100 100 0 0 1 0 100 Z" fill="#f39c12"/>
+      <text x="60" y="140" fill="white" font-size="22" font-weight="bold" text-anchor="middle" transform="rotate(225, 60, 140)">OVEST</text>
+
+      <!-- Fetta OVEST (Blu) -->
+      <path d="M 100 100 L 0 100 A 100 100 0 0 1 100 0 Z" fill="#3498db"/>
+      <text x="60" y="60" fill="white" font-size="22" font-weight="bold" text-anchor="middle" transform="rotate(315, 60, 60)">NORD</text>
+    </svg>
+
+    <button id="spin-btn" class="center-btn">GIRA</button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    const wheel = document.getElementById('wheel');
+    const spinBtn = document.getElementById('spin-btn');
+    const resultDiv = document.getElementById('result');
+
+    const points = ['NORD', 'EST', 'SUD', 'OVEST'];
+    let currentRotation = 0;
+
+    spinBtn.addEventListener('click', () => {
+      spinBtn.disabled = true;
+      resultDiv.textContent = '';
+
+      // Almeno 5 giri completi (1800 deg) + angolo casuale
+      const extraGiri = 5 * 360;
+      const randomDegree = Math.floor(Math.random() * 360);
+      
+      currentRotation += extraGiri + randomDegree;
+      
+      // Rotazione visiva
+      wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+      // Calcolo del risultato finale
+      setTimeout(() => {
+        // Normalizza l'angolo finale tra 0 e 359
+        const actualDegree = currentRotation % 360;
+        
+        // L'indicatore è in alto (0°). Poiché la ruota gira in senso orario,
+        // calcoliamo quale sezione si ferma sotto il puntatore.
+        const effectiveDegree = (360 - actualDegree) % 360;
+        
+        // Ogni settore è di 90°:
+        // Nord: 0° - 90° | Est: 90° - 180° | Sud: 180° - 270° | Ovest: 270° - 360°
+        const pointIndex = Math.floor(effectiveDegree / 90);
+        
+        resultDiv.textContent = points[pointIndex];
+        spinBtn.disabled = false;
+      }, 4000); // Deve coincidere con la durata della transition CSS (4s)
+    });
+  </script>
+</body>
+</html>
