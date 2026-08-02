@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ruota dei Punti Cardinali</title>
+  <title>Rosa dei Venti Piratesca</title>
+  <!-- Importazione font stile corsivo antico / mappa piratesca -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+
   <style>
     * {
       box-sizing: border-box;
@@ -12,9 +17,10 @@
     }
 
     body {
-      background-color: #1a1a2e;
-      color: #ffffff;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      /* Sfondo stile pergamena scura / plancia di nave */
+      background: radial-gradient(circle, #2c1d11 0%, #0f0a06 100%);
+      color: #e2c9a5;
+      font-family: 'IM Fell English SC', serif;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -24,33 +30,61 @@
     }
 
     h1 {
-      margin-bottom: 20px;
-      font-size: 2rem;
-      letter-spacing: 1px;
+      margin-bottom: 15px;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 2.2rem;
+      color: #d4af37;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 10px rgba(212, 175, 55, 0.3);
+      letter-spacing: 2px;
+      text-align: center;
     }
 
     .wheel-container {
       position: relative;
-      width: 320px;
-      height: 320px;
+      width: 340px;
+      height: 340px;
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
-    /* Indicatore in alto */
+    /* Indicatore in alto stile pugnale/frecce antiche */
     .pointer {
       position: absolute;
-      top: -15px;
+      top: -22px;
       left: 50%;
       transform: translateX(-50%);
       width: 0;
       height: 0;
-      border-left: 15px solid transparent;
-      border-right: 15px solid transparent;
-      border-top: 25px solid #e74c3c;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 32px solid #a32219;
       z-index: 10;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.8));
+    }
+
+    .pointer::after {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: -6px;
+      width: 12px;
+      height: 12px;
+      background: #d4af37;
+      border-radius: 50%;
+      box-shadow: 0 0 4px #000;
+    }
+
+    /* Bordo esterno in legno/bronzo attorno alla ruota */
+    .wheel-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 12px;
+      background: radial-gradient(circle, #8c6339 60%, #3a220f 100%);
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.8), 0 10px 25px rgba(0,0,0,0.9), 0 0 15px rgba(212, 175, 55, 0.2);
+      border: 4px solid #5c3e21;
     }
 
     /* SVG Ruota */
@@ -58,30 +92,30 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      box-shadow: 0 0 20px rgba(0,0,0,0.6);
-      transition: transform 4s cubic-bezier(0.15, 0.9, 0.2, 1);
+      transition: transform 4.5s cubic-bezier(0.12, 0.8, 0.15, 1);
     }
 
     /* Pulsante al centro */
     .center-btn {
       position: absolute;
-      width: 80px;
-      height: 80px;
-      background: #e74c3c;
-      border: 4px solid #ffffff;
+      width: 76px;
+      height: 76px;
+      background: radial-gradient(circle, #d4af37 0%, #8a6d1b 100%);
+      border: 3px solid #3a220f;
       border-radius: 50%;
-      color: white;
+      color: #2c1d11;
+      font-family: 'Cinzel Decorative', serif;
       font-weight: bold;
-      font-size: 1.1rem;
+      font-size: 0.95rem;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.4), 0 6px 12px rgba(0,0,0,0.7);
       z-index: 5;
       user-select: none;
-      transition: transform 0.1s, background-color 0.2s;
+      transition: transform 0.1s, background 0.2s;
     }
 
     .center-btn:hover {
-      background-color: #c0392b;
+      background: radial-gradient(circle, #f3cf55 0%, #a88523 100%);
       transform: scale(1.05);
     }
 
@@ -90,20 +124,21 @@
     }
 
     .center-btn:disabled {
-      background-color: #7f8c8d;
+      background: #5a4b38;
+      color: #8c7b68;
       cursor: not-allowed;
       transform: none;
     }
 
-    /* Risultato */
+    /* Box Risultato */
     #result {
-      margin-top: 30px;
-      font-size: 1.8rem;
+      margin-top: 25px;
+      font-size: 2.2rem;
       font-weight: bold;
-      height: 40px;
-      color: #f1c40f;
-      text-transform: uppercase;
-      letter-spacing: 2px;
+      height: 45px;
+      color: #f3cf55;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+      letter-spacing: 3px;
     }
   </style>
 </head>
@@ -114,23 +149,60 @@
   <div class="wheel-container">
     <div class="pointer"></div>
     
-    <svg id="wheel" viewBox="0 0 200 200">
-      <!-- Fetta NORD (Rosso) -->
-      <path d="M 100 100 L 100 0 A 100 100 0 0 1 200 100 Z" fill="#e74c3c"/>
-      <text x="140" y="60" fill="white" font-size="22" font-weight="bold" text-anchor="middle" transform="rotate(45, 140, 60)">EST</text>
+    <div class="wheel-frame">
+      <svg id="wheel" viewBox="0 0 200 200">
+        <defs>
+          <!-- Filtro per effetto pittura ad olio/sfumatura manuale -->
+          <filter id="oil-painting" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          
+          <!-- Sfumature calde ad olio per ogni settore -->
+          <radialGradient id="grad-nord" cx="50%" cy="50%" r="70%">
+            <stop offset="0%" stop-color="#b83b30"/>
+            <stop offset="100%" stop-color="#5c1610"/>
+          </radialGradient>
+          <radialGradient id="grad-est" cx="50%" cy="50%" r="70%">
+            <stop offset="0%" stop-color="#d9a24a"/>
+            <stop offset="100%" stop-color="#6e4d1b"/>
+          </radialGradient>
+          <radialGradient id="grad-sud" cx="50%" cy="50%" r="70%">
+            <stop offset="0%" stop-color="#3c6b54"/>
+            <stop offset="100%" stop-color="#183325"/>
+          </radialGradient>
+          <radialGradient id="grad-ovest" cx="50%" cy="50%" r="70%">
+            <stop offset="0%" stop-color="#3a5a78"/>
+            <stop offset="100%" stop-color="#162738"/>
+          </radialGradient>
+        </defs>
 
-      <!-- Fetta EST (Verde) -->
-      <path d="M 100 100 L 200 100 A 100 100 0 0 1 100 200 Z" fill="#2ecc71"/>
-      <text x="140" y="140" fill="white" font-size="22" font-weight="bold" text-anchor="middle" transform="rotate(135, 140, 140)">SUD</text>
+        <g filter="url(#oil-painting)">
+          <!-- Settore NORD: centrato in alto (-45° a +45°) -->
+          <path d="M 100 100 L 29.29 29.29 A 100 100 0 0 1 170.71 29.29 Z" fill="url(#grad-nord)"/>
+          
+          <!-- Settore EST: centrato a destra (45° a 135°) -->
+          <path d="M 100 100 L 170.71 29.29 A 100 100 0 0 1 170.71 170.71 Z" fill="url(#grad-est)"/>
 
-      <!-- Fetta SUD (Giallo) -->
-      <path d="M 100 100 L 100 200 A 100 100 0 0 1 0 100 Z" fill="#f39c12"/>
-      <text x="60" y="140" fill="white" font-size="22" font-weight="bold" text-anchor="middle" transform="rotate(225, 60, 140)">OVEST</text>
+          <!-- Settore SUD: centrato in basso (135° a 225°) -->
+          <path d="M 100 100 L 170.71 170.71 A 100 100 0 0 1 29.29 170.71 Z" fill="url(#grad-sud)"/>
 
-      <!-- Fetta OVEST (Blu) -->
-      <path d="M 100 100 L 0 100 A 100 100 0 0 1 100 0 Z" fill="#3498db"/>
-      <text x="60" y="60" fill="white" font-size="22" font-weight="bold" text-anchor="middle" transform="rotate(315, 60, 60)">NORD</text>
-    </svg>
+          <!-- Settore OVEST: centrato a sinistra (225° a 315°) -->
+          <path d="M 100 100 L 29.29 170.71 A 100 100 0 0 1 29.29 29.29 Z" fill="url(#grad-ovest)"/>
+
+          <!-- Linee divisorie dorate antiche tra i settori -->
+          <line x1="29.29" y1="29.29" x2="170.71" y2="170.71" stroke="#d4af37" stroke-width="2.5"/>
+          <line x1="170.71" y1="29.29" x2="29.29" y2="170.71" stroke="#d4af37" stroke-width="2.5"/>
+          <circle cx="100" cy="100" r="98" fill="none" stroke="#d4af37" stroke-width="3"/>
+        </g>
+
+        <!-- Etichette Cardinali -->
+        <text x="100" y="42" fill="#fceabb" font-size="20" font-weight="bold" font-family="'IM Fell English SC', serif" text-anchor="middle">NORD</text>
+        <text x="158" y="106" fill="#fceabb" font-size="20" font-weight="bold" font-family="'IM Fell English SC', serif" text-anchor="middle">EST</text>
+        <text x="100" y="170" fill="#fceabb" font-size="20" font-weight="bold" font-family="'IM Fell English SC', serif" text-anchor="middle">SUD</text>
+        <text x="42" y="106" fill="#fceabb" font-size="20" font-weight="bold" font-family="'IM Fell English SC', serif" text-anchor="middle">OVEST</text>
+      </svg>
+    </div>
 
     <button id="spin-btn" class="center-btn">GIRA</button>
   </div>
@@ -142,6 +214,7 @@
     const spinBtn = document.getElementById('spin-btn');
     const resultDiv = document.getElementById('result');
 
+    // I punti cardinali ordinati in senso orario partendo da Nord (0°)
     const points = ['NORD', 'EST', 'SUD', 'OVEST'];
     let currentRotation = 0;
 
@@ -149,31 +222,43 @@
       spinBtn.disabled = true;
       resultDiv.textContent = '';
 
-      // Almeno 5 giri completi (1800 deg) + angolo casuale
+      // Almeno 5 giri completi (1800 deg) + rotazione casuale
       const extraGiri = 5 * 360;
       const randomDegree = Math.floor(Math.random() * 360);
       
       currentRotation += extraGiri + randomDegree;
       
-      // Rotazione visiva
+      // Applica rotazione alla ruota
       wheel.style.transform = `rotate(${currentRotation}deg)`;
 
-      // Calcolo del risultato finale
+      // Calcolo matematico corretto dopo la fine dell'animazione
       setTimeout(() => {
-        // Normalizza l'angolo finale tra 0 e 359
-        const actualDegree = currentRotation % 360;
+        // Angolo finale normalizzato (0 - 359)
+        const normalizedDegree = currentRotation % 360;
         
-        // L'indicatore è in alto (0°). Poiché la ruota gira in senso orario,
-        // calcoliamo quale sezione si ferma sotto il puntatore.
-        const effectiveDegree = (360 - actualDegree) % 360;
+        // Poiché la ruota gira in senso orario sotto l'indicatore fisso in alto (0°),
+        // calcoliamo l'angolo effettivo relativo alla ruota:
+        const effectiveDegree = (360 - normalizedDegree) % 360;
         
-        // Ogni settore è di 90°:
-        // Nord: 0° - 90° | Est: 90° - 180° | Sud: 180° - 270° | Ovest: 270° - 360°
-        const pointIndex = Math.floor(effectiveDegree / 90);
-        
+        // Ciascun settore copre 90° centrato sul punto cardinale:
+        // Nord:  da 315° a 45°  (range 0°-45° e 315°-360°)
+        // Est:   da 45° a 135°
+        // Sud:   da 135° a 225°
+        // Ovest: da 225° a 315°
+        let pointIndex;
+        if (effectiveDegree >= 45 && effectiveDegree < 135) {
+          pointIndex = 1; // EST
+        } else if (effectiveDegree >= 135 && effectiveDegree < 225) {
+          pointIndex = 2; // SUD
+        } else if (effectiveDegree >= 225 && effectiveDegree < 315) {
+          pointIndex = 3; // OVEST
+        } else {
+          pointIndex = 0; // NORD
+        }
+
         resultDiv.textContent = points[pointIndex];
         spinBtn.disabled = false;
-      }, 4000); // Deve coincidere con la durata della transition CSS (4s)
+      }, 4500); // Coincide con i 4.5s di transizione CSS
     });
   </script>
 </body>
